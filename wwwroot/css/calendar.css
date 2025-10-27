@@ -1,0 +1,168 @@
+body .fc {
+    font-family: 'Open Sans', 'Prompt', sans-serif;
+    color: #ffffff;
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th,
+.fc-theme-standard .fc-scrollgrid {
+    border: none;
+}
+
+
+.fc-header-toolbar.fc-toolbar {
+    background: linear-gradient(135deg, #FF6F00 0%, #FF8C00 50%, #ffbe6e 100%);
+    border-radius: 50px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    padding: 20px 30px;
+    margin-bottom: 25px;
+}
+
+.fc-toolbar-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.fc .fc-button {
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 15px;
+    cursor: pointer;
+    color: #FF6F00;
+    transition: all 0.3s ease;
+}
+
+
+
+.fc .fc-button:hover {
+    background-color: #FF6F00;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.fc .fc-button-primary:disabled {
+    background-color: #ffffff;
+    color: #FF6F00;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.fc .fc-button-active {
+  background-color: #FF8C00 !important;
+  color: #fff !important;
+}
+
+
+/* ------------------------------------ */
+/* Calendar Grid and Cells              */
+/* ------------------------------------ */
+
+.fc-scrollgrid-sync-table {
+    border-spacing: 18px;
+    border-collapse: separate;
+    background-color: #fff2de;
+    border-radius: 20px;
+}
+
+.fc-col-header-cell-cushion {
+    font-weight: 600;
+    color: #0e0909;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    padding: 12px 0;
+}
+
+
+.fc-theme-standard td {
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.05);
+    padding: 5px;
+
+}
+
+.fc-daygrid-day-frame {
+    background-color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    padding: 20px;
+    height: 150px; 
+}
+
+.fc-daygrid-day-frame:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+}
+
+.fc-day-today .fc-daygrid-day-frame {
+    background-color: #fff2de;
+    box-shadow: 0 4px 15px rgb(255, 116, 2) !important;
+}
+
+.fc-today-button {
+  text-transform: uppercase !important; 
+}
+
+/* ------------------------------------ */
+/* Day Number Styling                   */
+/* ------------------------------------ */
+
+.fc-daygrid-day-number {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #343a40;
+    padding: 10px 10px 0 10px;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+.fc-day-other .fc-daygrid-day-number {
+    color: #ced4da;
+}
+
+.fc .fc-scroller {
+    background-color: transparent !important;
+}
+
+
+.fc-col-header-cell.fc-day-mon,
+.fc-col-header-cell.fc-day-tue,
+.fc-col-header-cell.fc-day-wed,
+.fc-col-header-cell.fc-day-thu,
+.fc-col-header-cell.fc-day-fri {
+  background: linear-gradient(135deg, #ffd198 0%, #ff8426 50%, #ffd198 100%);
+  font-weight: 600;
+}
+
+.fc-col-header-cell.fc-day-mon .fc-col-header-cell-cushion,
+.fc-col-header-cell.fc-day-tue .fc-col-header-cell-cushion,
+.fc-col-header-cell.fc-day-wed .fc-col-header-cell-cushion,
+.fc-col-header-cell.fc-day-thu .fc-col-header-cell-cushion,
+.fc-col-header-cell.fc-day-fri .fc-col-header-cell-cushion {
+  color: #ffffff !important;
+}
+
+.fc-col-header-cell.fc-day-sun {
+  background-color: #e8e8e8;
+}
+.fc-col-header-cell.fc-day-sun .fc-col-header-cell-cushion {
+  color: #797979 !important;
+}
+
+.fc-col-header-cell.fc-day-sat {
+  background-color: #e8e8e8;
+}
+.fc-col-header-cell.fc-day-sat .fc-col-header-cell-cushion {
+  color: #797979 !important;
+}
+
+.fc-theme-standard th {
+  border-radius: 25px;
+  padding: 10px;
+}
+

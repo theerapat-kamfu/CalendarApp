@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Prompt:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=article_person" />
+    <link rel="stylesheet" href="~/css/form.css" />
+    <link rel="icon" type="image/png" href="~/icon.png" />
+    <style>
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="wordmark">
+                    <h2 class="brand">
+                    <span class="g">Plan</span><span class="b">ify</span>
+                    </h2>
+                    <h2>
+                    <div class="tag">Plan • Schedule • Share</div>
+                    </h2>
+                </div>
+            </div>
+            <ul>
+                <li><a asp-area="" asp-controller="Events" asp-action="Index">
+                <span class="material-symbols-outlined"> calendar_clock</span>
+                &nbsp; Schedule </a></li>
+                <li><a asp-area="" asp-controller="Overview" asp-action="Overview">
+                <span class="material-symbols-outlined">analytics</span>
+                &nbsp; Overview</a></li>
+                <li><a asp-area="" asp-controller="Approval" asp-action="Approval"><span class="material-symbols-outlined">check_circle_unread</span>
+                &nbsp; Approvals</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle"><i class="fas fa-cog"></i>  
+                    <span>Settings</span></a>
+                    <ul class="dropdown-menu">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                        <li>
+                            <a>
+                                <span class="material-symbols-rounded">article_person </span>
+                                 (@User.Identity.Name)
+                            </a>
+                        </li>
+                        }
+                        <li>
+                            <form id="logoutForm" method="post" asp-controller="Account" asp-action="Logout" style="display:none;"></form>
+                            <a href="javascript:document.getElementById('logoutForm').submit();">
+                                <span class="material-symbols-outlined">logout</span> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+
+            </ul>
+        </div>
+        <button class="toggle-btn" onclick="toggleSidebar()"><span class="material-symbols-outlined">
+arrow_forward_ios
+</span></button>
+        <div class="main-content" id="main-content">
+            <div class="content">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <aside id="cart-aside" class="cart-aside-container">
+        <div id="cart-content" class="cart-content">
+            </div>
+    </aside>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('main-content').classList.toggle('active');
+        }
+    </script>
+
+    <script src="~/js/form.js" asp-append-version="true"></script>
+</body>
+</html>

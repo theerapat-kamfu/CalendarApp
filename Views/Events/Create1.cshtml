@@ -1,0 +1,60 @@
+@model CalendarApp.Models.Event
+@{
+    ViewData["Title"] = "เพิ่ม Event";
+}
+
+<h1>เพิ่ม Event ใหม่</h1>
+
+<form asp-action="Create">
+    <div class="form-group">
+        <label asp-for="Title" class="control-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Type" class="control-label"></label>
+        <select asp-for="Type" class="form-control">
+            <option value="Meeting">Meeting</option>
+            <option value="Leave">Leave</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label asp-for="StartDate" class="control-label"></label>
+        <input asp-for="StartDate" type="datetime-local" class="form-control" step="1" />
+        <span asp-validation-for="StartDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="EndDate" class="control-label"></label>
+        <input asp-for="EndDate" type="datetime-local" class="form-control" step="1" />
+        <span asp-validation-for="EndDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Description" class="control-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <div class="form-group">
+        <label asp-for="UserId" class="control-label"></label>
+        <input asp-for="UserId" class="form-control" value="1" />
+    </div>
+    <div class="form-group">
+        <input type="submit" value="บันทึก" class="btn btn-primary" />
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.querySelector('form').addEventListener('submit', function (e) {
+            var start = new Date(document.getElementById('StartDate').value);
+            var end = new Date(document.getElementById('EndDate').value);
+            if (isNaN(start) || isNaN(end)) {
+                e.preventDefault();
+                alert('กรุณากรอกวันที่และเวลาให้ถูกต้อง');
+            }
+            if (end <= start) {
+                e.preventDefault();
+                alert('วันที่สิ้นสุดต้องมากกว่าวันที่เริ่มต้น');
+            }
+        });
+    </script>
+}

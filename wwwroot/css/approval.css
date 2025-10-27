@@ -1,0 +1,124 @@
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #f8f9fa;
+    margin: 0;
+}
+
+.card {
+    max-width: 1100px;
+    margin: 32px auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+}
+
+.table-container { overflow-x: auto; }
+
+.approval-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.approval-table th, .approval-table td {
+    padding: 12px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.approval-table tbody tr:hover {
+    background: #fafafa;
+}
+
+.font-medium { font-weight: 600; }
+
+/* Status Badge */
+.status {
+    padding: 4px 12px;
+    border-radius: 18px;
+    font-weight: 600;
+    font-size: 13px;
+}
+.status-pending { background: #fff3cd; color: #856404; }
+.status-processing { background: #cce5ff; color: #004085; }
+.status-completed { background: #d4edda; color: #155724; }
+.status-cancelled { background: #f8d7da; color: #721c24; }
+
+/* Action Buttons */
+.action-btn-group {
+    display: flex;
+    gap: 6px;
+}
+.action-btn-group button {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    color: white;
+}
+.btn-approve { background: #28a745; }
+.btn-process { background: #007bff; }
+.btn-cancel { background: #dc3545; }
+.action-btn-group button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* Status Badge */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* Buttons */
+.action-btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.approval-btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-approve {
+    background: #28a745;
+}
+
+.btn-approve:hover {
+    background: #218838;
+}
+
+.btn-cancel {
+    background: #dc3545;
+}
+
+.btn-cancel:hover {
+    background: #c82333;
+}

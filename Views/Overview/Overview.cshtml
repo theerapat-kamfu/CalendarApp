@@ -1,0 +1,79 @@
+@model CalendarApp.Models.OverviewViewModel
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/overview.css" />
+</head>
+<body>
+    <div class="container1">
+        <div class="left-section">
+            <h1>Next Activity</h1>
+            <div class="next-activity">
+
+            @if(Model.nextactivity_s != null)
+            {
+            <h2>
+                <span class="material-symbols-outlined">event_upcoming</span>
+                @Model.nextactivity_s.title
+            </h2>
+                <p>Date: @Model.nextactivity_s.startdate1</p>
+                <p>Time: @Model.nextactivity_s.starttime - @Model.nextactivity_s.endtime</p>
+                <p>Activity: @Model.nextactivity_s.type</p>
+                <p>Description: @(
+                    Model.nextactivity_s == null || string.IsNullOrEmpty(Model.nextactivity_s.description) 
+                    ? "-" 
+                    : Model.nextactivity_s.description
+                )</p>
+            }
+            else{
+                <h2>There is no activity</h2>
+            }
+
+            </div>
+        </div>
+
+        <div class="right-section">
+            <h1>Upcoming Activities (Next 7 Days)</h1>
+            <div class="timeline">
+                
+                @{
+                    var groupedActivities = Model.next7Days_s.GroupBy(item => item.full_date);
+                }
+
+                @foreach (var dayGroup in groupedActivities)
+                {
+                
+                    var validActivities = dayGroup.Where(item => !string.IsNullOrEmpty(item.title)).ToList();
+                    
+                    <div class="timeline-day-header">
+                    
+                        <h3> @dayGroup.Key</h3> 
+                    </div>
+
+                    @if (validActivities.Count == 0)
+                    {
+                        <div class="timeline-no-data">
+                            <p>There is no activity in this day</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var item in validActivities)
+                        {
+                            <div class="timeline-item">
+                            
+                                <h2><span class="material-symbols-outlined icon-calendar-time">
+                                calendar_clock
+                                </span> &nbsp; @item.title</h2>
+                                <p>Time: @item.starttime - @item.endtime</p>
+                                <p>Activity: @item.type</p>
+                                <p>Description: @(string.IsNullOrEmpty(item.description) ? "-" : item.description)</p>
+                            </div>
+                        }
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</body>
+</html>

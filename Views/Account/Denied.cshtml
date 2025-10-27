@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+<head>
+    <meta charset="utf-8" />
+    <title> Access Denied </title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Prompt:wght@300;400;500&display=swap">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #d7ccc8, #a1887f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #fffaf5;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+        }
+        .card h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            color: #6d4c41;
+            margin-bottom: 10px;
+        }
+        .emoji {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+        .card p {
+            font-size: 1rem;
+            color: #5d4037;
+            margin-bottom: 25px;
+        }
+        .btn-home {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #8d6e63;
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        .btn-home:hover {
+            background-color: #6d4c41;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="emoji">🚫</div>
+        <h2>Access Denied</h2>
+        <p>คุณไม่มีสิทธิ์เข้าถึงหน้านี้<br>กรุณากลับไปที่หน้าหลัก</p>
+        <a href="/" class="btn-home">กลับหน้าหลัก</a>
+    </div>
+</body>
+

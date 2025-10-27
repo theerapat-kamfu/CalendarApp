@@ -1,0 +1,62 @@
+@model CalendarApp.Models.Event
+<link rel="stylesheet" href="~/css/form.css" asp-append-version="true" />
+<div class="aside-container">
+    <button id="toggleAsideBtn" class="toggle-btn-add">
+        <span class="material-symbols-outlined">
+            event_available
+        </span>
+    </button>
+
+    <div id="asideForm" class="aside-form">
+        <div class="form-header">
+            <h3 id="formTitle">Create Plan</h3>
+            <button class="close-btn">&times;</button>
+        </div>
+
+        <form id="eventForm" class="Form-card">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" id="eventId" name="Id" />
+
+            <div class="form-group">
+                <label for="eventTitle">Title</label>
+                <input id="eventTitle" name="Title" class="form-control" placeholder="Enter title" />
+            </div>
+
+            <div class="form-group">
+                <label for="eventType">Type</label>
+                <select id="eventType" name="Type" class="form-control">
+                    <option value="" selected disabled hidden class="placeholder-option">Select an event type</option>
+                    <option value="Meeting">Meeting</option>
+                    <option value="Leave">Leave</option>
+                    <option value="Training">Training</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="eventStart">Start Date</label>
+                <input id="eventStart" name="StartDate" type="datetime-local" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label for="eventEnd">End Date</label>
+                <input id="eventEnd" name="EndDate" type="datetime-local" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label for="eventDescription">Description</label>
+                <textarea id="eventDescription" name="Description" rows="4" class="form-control" placeholder="Provide a description"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="submitBtn" class="submit-btn">Add Event</button>
+                <button type="button" id="deleteBtn" class="delete-btn" style="display:none;" onclick="deleteEvent()">Delete</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/form.js" asp-append-version="true"></script>
+}
